@@ -1,0 +1,360 @@
+{
+  "capturedAt": "2026-11-23T13:54:47.974Z",
+  "build": "final",
+  "url": "http://127.0.0.1:8000",
+  "browser": "158.0.4370.33",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "hostMemoryMiB": 16105.3,
+  "externalRequests": [],
+  "console": [],
+  "pageErrors": [],
+  "requests": [
+    {
+      "endpoint": "generate",
+      "status": 200,
+      "at": "2026-11-23T13:54:54.353Z"
+    },
+    {
+      "endpoint": "stop",
+      "status": 200,
+      "at": "2026-11-23T13:55:06.886Z"
+    },
+    {
+      "endpoint": "generate",
+      "status": 200,
+      "at": "2026-11-23T13:55:07.705Z"
+    },
+    {
+      "endpoint": "generate",
+      "status": 200,
+      "at": "2026-11-23T13:55:08.789Z"
+    },
+    {
+      "endpoint": "generate",
+      "status": 200,
+      "at": "2026-11-23T13:55:13.354Z"
+    }
+  ],
+  "stages": {
+    "idle": {
+      "phases": [
+        "idle"
+      ],
+      "quality": [
+        "balanced"
+      ],
+      "elapsedMs": 2201,
+      "browserFrames": 316,
+      "browserFps": 143.6,
+      "p95FrameMs": 7,
+      "coreDraws": 576,
+      "coreFrames": 64,
+      "corePointVerticesPerFrame": 1800,
+      "coreRenderHz": 29.1,
+      "canvasSizes": [
+        [
+          285,
+          149
+        ]
+      ],
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A68) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cpuPercent": 68.2,
+      "heapBeforeMiB": 11.03,
+      "heapAfterMiB": 9.5,
+      "hostRamUsedBeforeMiB": 12586.14,
+      "hostRamUsedAfterMiB": 11981.73,
+      "gpuSamples": [
+        {
+          "name": "NVIDIA GeForce RTX 2050",
+          "utilizationPercent": 0,
+          "usedMiB": 0,
+          "totalMiB": 4096
+        },
+        {
+          "name": "NVIDIA GeForce RTX 2050",
+          "utilizationPercent": 0,
+          "usedMiB": 0,
+          "totalMiB": 4096
+        }
+      ]
+    },
+    "active": {
+      "phases": [
+        "generating"
+      ],
+      "quality": [
+        "balanced"
+      ],
+      "elapsedMs": 2201,
+      "browserFrames": 316,
+      "browserFps": 143.6,
+      "p95FrameMs": 7,
+      "coreDraws": 234,
+      "coreFrames": 26,
+      "corePointVerticesPerFrame": 600,
+      "coreRenderHz": 11.8,
+      "canvasSizes": [
+        [
+          213,
+          111
+        ]
+      ],
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A68) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cpuPercent": 70.2,
+      "heapBeforeMiB": 10.46,
+      "heapAfterMiB": 10.6,
+      "hostRamUsedBeforeMiB": 13535.41,
+      "hostRamUsedAfterMiB": 13630.96,
+      "gpuSamples": [
+        {
+          "name": "NVIDIA GeForce RTX 2050",
+          "utilizationPercent": 82,
+          "usedMiB": 1463,
+          "totalMiB": 4096
+        },
+        {
+          "name": "NVIDIA GeForce RTX 2050",
+          "utilizationPercent": 82,
+          "usedMiB": 1463,
+          "totalMiB": 4096
+        },
+        {
+          "name": "NVIDIA GeForce RTX 2050",
+          "utilizationPercent": 82,
+          "usedMiB": 1463,
+          "totalMiB": 4096
+        },
+        {
+          "name": "NVIDIA GeForce RTX 2050",
+          "utilizationPercent": 82,
+          "usedMiB": 1463,
+          "totalMiB": 4096
+        },
+        {
+          "name": "NVIDIA GeForce RTX 2050",
+          "utilizationPercent": 81,
+          "usedMiB": 1463,
+          "totalMiB": 4096
+        }
+      ]
+    },
+    "recovered": {
+      "phases": [
+        "idle"
+      ],
+      "quality": [
+        "balanced"
+      ],
+      "elapsedMs": 2201,
+      "browserFrames": 305,
+      "browserFps": 138.6,
+      "p95FrameMs": 7.1,
+      "coreDraws": 567,
+      "coreFrames": 63,
+      "corePointVerticesPerFrame": 1800,
+      "coreRenderHz": 28.6,
+      "canvasSizes": [
+        [
+          285,
+          149
+        ]
+      ],
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A68) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cpuPercent": 93,
+      "heapBeforeMiB": 9.18,
+      "heapAfterMiB": 9.92,
+      "hostRamUsedBeforeMiB": 13812.5,
+      "hostRamUsedAfterMiB": 13921.91,
+      "gpuSamples": [
+        {
+          "name": "NVIDIA GeForce RTX 2050",
+          "utilizationPercent": 0,
+          "usedMiB": 1463,
+          "totalMiB": 4096
+        },
+        {
+          "name": "NVIDIA GeForce RTX 2050",
+          "utilizationPercent": 0,
+          "usedMiB": 1463,
+          "totalMiB": 4096
+        },
+        {
+          "name": "NVIDIA GeForce RTX 2050",
+          "utilizationPercent": 0,
+          "usedMiB": 1463,
+          "totalMiB": 4096
+        },
+        {
+          "name": "NVIDIA GeForce RTX 2050",
+          "utilizationPercent": 0,
+          "usedMiB": 1463,
+          "totalMiB": 4096
+        }
+      ]
+    }
+  },
+  "screenshots": {
+    "idle": {
+      "phase": "idle",
+      "core": true
+    },
+    "generating": {
+      "phase": "generating",
+      "core": true
+    },
+    "stopped": {
+      "phase": "idle",
+      "core": true
+    },
+    "completed": {
+      "phase": "completed",
+      "core": true
+    },
+    "error": {
+      "phase": "error",
+      "core": true
+    }
+  },
+  "title": "AURA 4.0 · Living intelligence",
+  "overlay": 0,
+  "model": "llama3.2:1b",
+  "stop": {
+    "stopped": true
+  },
+  "copyAcknowledged": true,
+  "completedMetrics": {
+    "model": "llama3.2:1b",
+    "tokens_generated": 12,
+    "total_duration": 0.25011210000002393,
+    "time_to_first": 0.05688750000001619,
+    "tokens_per_sec": 62.70739163378883,
+    "prompt_tokens": 39,
+    "prompt_tokens_per_sec": 592.201166180758,
+    "load_seconds": 0.0103541,
+    "done_reason": "stop",
+    "cached_prompt_tokens": 26,
+    "history_turns_used": 0
+  },
+  "clipboardMatched": true,
+  "regeneratedMetrics": {
+    "model": "llama3.2:1b",
+    "tokens_generated": 13,
+    "total_duration": 0.2268703999999957,
+    "time_to_first": 0.03453329999996413,
+    "tokens_per_sec": 67.45082575376298,
+    "prompt_tokens": 39,
+    "prompt_tokens_per_sec": 71.56659271452087,
+    "load_seconds": 0.0096493,
+    "done_reason": "stop",
+    "cached_prompt_tokens": 38,
+    "history_turns_used": 0
+  },
+  "retainedMemory": [
+    {
+      "cycle": 0,
+      "jsHeapMiB": 8.59,
+      "documents": 3,
+      "nodes": 653,
+      "jsEventListeners": 225
+    },
+    {
+      "cycle": 1,
+      "jsHeapMiB": 8.62,
+      "documents": 3,
+      "nodes": 653,
+      "jsEventListeners": 225
+    },
+    {
+      "cycle": 2,
+      "jsHeapMiB": 8.69,
+      "documents": 3,
+      "nodes": 653,
+      "jsEventListeners": 225
+    },
+    {
+      "cycle": 3,
+      "jsHeapMiB": 8.73,
+      "documents": 3,
+      "nodes": 653,
+      "jsEventListeners": 225
+    },
+    {
+      "cycle": 4,
+      "jsHeapMiB": 8.79,
+      "documents": 3,
+      "nodes": 653,
+      "jsEventListeners": 225
+    },
+    {
+      "cycle": 5,
+      "jsHeapMiB": 8.85,
+      "documents": 3,
+      "nodes": 653,
+      "jsEventListeners": 225
+    }
+  ],
+  "phases": [
+    {
+      "phase": "idle",
+      "ms": 694
+    },
+    {
+      "phase": "thinking",
+      "ms": 6063
+    },
+    {
+      "phase": "generating",
+      "ms": 16055
+    },
+    {
+      "phase": "thinking",
+      "ms": 18728
+    },
+    {
+      "phase": "idle",
+      "ms": 19095
+    },
+    {
+      "phase": "thinking",
+      "ms": 19520
+    },
+    {
+      "phase": "generating",
+      "ms": 19721
+    },
+    {
+      "phase": "completed",
+      "ms": 19919
+    },
+    {
+      "phase": "thinking",
+      "ms": 20578
+    },
+    {
+      "phase": "generating",
+      "ms": 20772
+    },
+    {
+      "phase": "completed",
+      "ms": 20977
+    },
+    {
+      "phase": "idle",
+      "ms": 22680
+    },
+    {
+      "phase": "thinking",
+      "ms": 25152
+    },
+    {
+      "phase": "error",
+      "ms": 25205
+    },
+    {
+      "phase": "idle",
+      "ms": 27401
+    }
+  ],
+  "frameworkOverlays": 0,
+  "result": "pass"
+}

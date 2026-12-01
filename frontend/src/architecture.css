@@ -1,0 +1,105 @@
+:root {
+  --bg:#101210;--surface:#191b17;--fg:#f3ebdb;--muted:#b1b2a5;
+  --edge:#bab39b33;--cyan:#d8be8c;--violet:#b9b49c;--mint:#a8c3a6;
+  --display:'Instrument Serif',Georgia,serif;
+}
+body {background:#101210}
+.spatial-shell {--nav-coral:#dfc494;--nav-ink:#f3ebdb;--nav-line:#e0d0ac30;--masthead-height:76px}
+.spatial-masthead {background:#101210ee;backdrop-filter:blur(20px);padding-inline:4vw}
+.spatial-brand {font-family:var(--display);font-size:29px;font-weight:400;letter-spacing:.16em}
+.spatial-brand i {width:22px;height:24px}
+.spatial-brand span {color:#d3bd91;letter-spacing:.05em}
+.spatial-trigger,.spatial-close {border-radius:2px;background:transparent;color:#f3ebdb;border-color:#ccb99466;min-height:40px}
+.spatial-trigger:hover,.spatial-close:hover {color:#161811}
+.spatial-menu {background:linear-gradient(90deg,#101210fa 25%,#101210e8),url('/rooms/gallery.webp') center/cover}
+.spatial-mask button {font-family:var(--display);font-size:clamp(27px,3vw,48px);font-weight:400;letter-spacing:-.025em}
+.spatial-group h3 {color:#d9c59d}
+.spatial-orbits {display:none}
+.spatial-shell .scroll-story {
+  --coral:#e0c497;--mist:#d0c7b2;--ivory:#f7efdf;
+  --gutter:clamp(24px,6vw,110px);height:calc(var(--screen)*7);
+}
+.story-stage {background:#161714}
+.spatial-shell .story-foreground:before {background:linear-gradient(90deg,#090d0cc9 0%,#090d0c85 28%,transparent 68%),linear-gradient(0deg,#090d0ccc,transparent 25%)}
+.spatial-shell .chapter-content {top:47%;max-width:60%;transform:translateY(calc(-50% - var(--travel,0)*32px))}
+.spatial-shell .chapter-label {color:#d9c39c;font-size:10px;letter-spacing:.19em;margin-bottom:28px}
+.spatial-shell .story-title,.spatial-shell .story-stage[data-chapter="2"] .story-title,.spatial-shell .story-stage[data-chapter="3"] .story-title {
+  font-family:var(--display);font-size:clamp(74px,9.6vw,178px);font-weight:400;line-height:.88;letter-spacing:-.035em;
+}
+.spatial-shell .story-title em.story-word {font-family:var(--display);font-size:1em;letter-spacing:-.035em;color:#f0dfbd}
+.spatial-shell .story-title>span+span {margin-top:0}
+.spatial-shell .story-description {font-size:14px;line-height:1.7;max-width:325px;margin-top:27px;color:#e3ded1}
+.spatial-shell .story-action {background:#eddfc2;border-radius:2px;min-height:46px;padding-inline:20px;color:#26271e}
+.spatial-shell .story-action:hover {background:#fff6df}
+.spatial-shell .story-entry {margin-top:28px;gap:24px}
+.spatial-shell .story-shortcut {text-decoration:none;border-bottom:1px solid #ddc9a366}
+.spatial-shell .story-tools button {border-color:#d8c5a351;color:#e6d8bd;border-radius:2px}
+.spatial-shell .story-tools button.story-inventory {color:#e6d8bd;font-size:10px}
+.spatial-shell .story-inventory i {background:#c0cea7;box-shadow:none}
+.spatial-shell .story-footer {bottom:22px;border-top:1px solid #e6d3af44;padding-top:12px}
+.spatial-shell .story-footer nav {gap:24px}
+.spatial-shell .story-footer nav button {font-size:10px;text-transform:uppercase;letter-spacing:.11em;color:#ded4c0}
+.spatial-shell .story-footer nav button i {background:#cbbd9e55}
+.walk-instruction {position:absolute;right:var(--gutter);bottom:140px;display:flex;align-items:center;gap:10px;font:10px var(--mono);color:#f1e7d2;letter-spacing:.03em}
+.walk-instruction>span:first-child {width:40px;height:1px;background:#e0c49788}
+.walk-instruction svg {animation:walk-cue 2.8s ease-in-out infinite}
+@keyframes walk-cue {0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+.spatial-shell .story-result-list {background:#12161199;padding:10px 14px;border-left:1px solid #d8be8c}
+.spatial-shell .constellation-details {background:#121611ad;padding:16px 20px;border-left:1px solid #d8be8c;width:max-content;max-width:100%}
+.constellation-pick select {max-width:100%}
+.spatial-shell .model-actions button {color:#eed6ac;border-color:#d2b89188}
+.world-model-label {background:#151710e8!important;color:#f4e4c5!important;border-color:#d4b881!important}
+.world-metric-label {display:none!important}
+.spatial-shell .boot-screen {background:#10120fbb}
+.spatial-shell .boot-grid,.spatial-shell .boot-light {display:none}
+.spatial-shell .boot-name {font-family:var(--display);font-weight:400;letter-spacing:.13em}
+.spatial-shell .boot-caption {color:#dec8a4}
+.spatial-shell:not(.is-observatory) .workspace main {max-width:1760px;margin-inline:auto;padding-top:30px}
+.spatial-shell .spatial-heading {min-height:240px;display:flex;align-items:center;background-size:cover;background-position:center 57%;padding:36px 40px;margin-bottom:26px;border:1px solid #b7a57e33}
+.spatial-heading h1 {font-family:var(--display);font-weight:400;font-size:clamp(44px,5.5vw,88px);letter-spacing:-.025em}
+.spatial-heading p {color:#d0cebf;max-width:480px;line-height:1.6}
+.spatial-shell .aurora-background {background:#101210}
+.spatial-shell .aurora-background canvas,.spatial-shell .aurora-grid,.spatial-shell .aurora-light {display:none}
+html .spatial-shell .aw-pane,.spatial-shell .panel,.spatial-shell .glow-border {
+  border:1px solid #c7b99730;border-radius:3px;background:linear-gradient(135deg,#1b1e19f7,#121611f7);box-shadow:none;
+}
+.spatial-shell .aw-pane-head,.spatial-shell .panel-heading {border-color:#c7b99730}
+.spatial-shell .aw-pane-head h2 svg,.spatial-shell .region-heading h2 svg {color:#d9c198}
+.spatial-shell input,.spatial-shell textarea,.spatial-shell select {accent-color:#d9c198;border-color:#b5a68855}
+.spatial-shell input:not([type=range]):not([type=checkbox]):not([type=radio]),.spatial-shell textarea,.spatial-shell select {background-color:#11160f;color:#eee5d4;border-radius:3px}
+.spatial-shell .aw-send,.spatial-shell .aura-button.launch {background:#dec59b;color:#1c2116;border-radius:3px}
+.spatial-shell .aw-mini-button,.spatial-shell .aw-starters button {color:#e5d3af;border-color:#baaa814d;background:#c0a7720d}
+.spatial-shell .aw-note {color:#b7bcae}
+.spatial-shell .aw-history-scroll button.current {background:#b5a1771c;color:#eee2c7}
+.is-observatory .aura-telemetry {padding-top:70px}
+.is-observatory .region-heading h2 {font:400 32px var(--display);letter-spacing:0}
+@media(max-width:759px) {
+  .spatial-shell {--masthead-height:64px}
+  .spatial-shell .scroll-story {height:calc(var(--screen)*6)}
+  .spatial-shell .story-foreground:before {background:linear-gradient(0deg,#090d0cf5 0%,#090d0ca1 42%,transparent 80%)}
+  .spatial-shell .chapter-content {top:auto;bottom:16%;max-width:calc(100% - 48px);transform:translateY(calc(var(--travel,0)*-14px))}
+  .spatial-shell .story-title,.spatial-shell .story-stage[data-chapter="2"] .story-title,.spatial-shell .story-stage[data-chapter="3"] .story-title {font-size:clamp(57px,14vw,95px);line-height:.93}
+  .spatial-shell .chapter-label {margin-bottom:16px;font-size:9px}
+  .spatial-shell .story-description {font-size:12px;margin-top:16px;max-width:300px}
+  .spatial-shell .story-entry {margin-top:18px;gap:16px}
+  .spatial-shell .story-action {min-height:42px;font-size:10px}
+  .spatial-shell .story-footer {bottom:10px;padding-top:3px}
+  .spatial-shell .story-footer nav {gap:8px}
+  .spatial-shell .story-footer nav button {font-size:8px;letter-spacing:.02em;min-height:46px}
+  .walk-instruction {top:73px;bottom:auto;right:var(--gutter);font-size:9px}
+  .walk-instruction>span:first-child {display:none}
+  .spatial-shell .constellation-details {padding:10px 12px;margin-top:15px}
+  .spatial-shell .story-stage[data-chapter="2"] .chapter-content {bottom:13%}
+  .spatial-shell .spatial-heading {min-height:190px;padding:26px 20px;background-position:65% center}
+  .spatial-brand {font-size:23px}
+}
+@media(max-height:650px) and (min-width:760px) {
+ .spatial-shell .story-title,.spatial-shell .story-stage[data-chapter="2"] .story-title,.spatial-shell .story-stage[data-chapter="3"] .story-title {font-size:68px}
+ .spatial-shell .chapter-label {margin-bottom:12px}.spatial-shell .story-description {margin-top:12px}
+ .spatial-shell .constellation-details {padding:9px 13px}.walk-instruction {bottom:100px}
+}
+@media(prefers-reduced-motion:reduce) {.walk-instruction svg {animation:none}}
+html[data-motion=quiet] .walk-instruction svg {animation:none}
+
+.project-name {font:10px var(--mono);color:#d0c7b2;letter-spacing:.04em;max-width:150px;line-height:1.5}
+@media(max-width:1100px) {.project-name {display:none}}

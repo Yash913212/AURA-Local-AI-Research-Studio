@@ -1,0 +1,68 @@
+{
+  "browser": "158.0.4370.33",
+  "base": "http://127.0.0.1:8000",
+  "frames": [
+    {
+      "targetSeconds": 0,
+      "elapsedMs": 121
+    },
+    {
+      "targetSeconds": 2,
+      "elapsedMs": 2094,
+      "percentDifferentFromFirst": 40.07
+    },
+    {
+      "targetSeconds": 5,
+      "elapsedMs": 5095,
+      "percentDifferentFromFirst": 42.41
+    }
+  ],
+  "chapters": [
+    {
+      "percent": 0,
+      "heading": "Intelligence. Without boundaries.",
+      "camera": "0.114,0.084,6.200,0.000,0.000"
+    },
+    {
+      "percent": 25,
+      "heading": "Private by design.",
+      "camera": "0.114,0.084,5.860,0.000,0.000"
+    },
+    {
+      "percent": 50,
+      "heading": "Meet the models.",
+      "camera": "0.114,0.084,6.200,0.000,0.000"
+    },
+    {
+      "percent": 75,
+      "heading": "Measurable intelligence.",
+      "camera": "0.114,0.084,6.540,0.000,0.000"
+    },
+    {
+      "percent": 100,
+      "heading": "Enter the laboratory.",
+      "camera": "0.114,0.084,5.740,0.000,0.000"
+    }
+  ],
+  "viewports": [
+    1440,
+    768,
+    390
+  ],
+  "errors": [],
+  "warnings": [
+    "THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+    "THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+    "THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+    "THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+    "THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+  ],
+  "external": [],
+  "pointer": {
+    "before": "0.030,0.005,6.200,0.000,0.000",
+    "after": "0.106,0.048,6.200,0.000,0.000"
+  },
+  "pausedDifference": 0,
+  "selectedModel": "llama3.2:3b",
+  "fallback": true
+}

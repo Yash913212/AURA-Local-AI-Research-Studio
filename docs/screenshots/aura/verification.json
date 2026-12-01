@@ -1,0 +1,47 @@
+{
+  "viewports": [
+    1440,
+    1280,
+    768,
+    390
+  ],
+  "motion": {
+    "inference": {
+      "changedPixels": 836378,
+      "changedPercent": 61.07,
+      "meanChannelChange": 6.204
+    },
+    "Arena": {
+      "changedPixels": 438751,
+      "changedPercent": 32.04,
+      "meanChannelChange": 2.797
+    },
+    "Benchmarks": {
+      "changedPixels": 659515,
+      "changedPercent": 48.16,
+      "meanChannelChange": 3.32
+    }
+  },
+  "performance": {
+    "balanced": {
+      "durationMs": 2507,
+      "frames": 255,
+      "meanBrowserFps": 101.7,
+      "p95FrameMs": 14
+    },
+    "cinematic": {
+      "durationMs": 2507,
+      "frames": 249,
+      "meanBrowserFps": 99.3,
+      "p95FrameMs": 20.8
+    },
+    "performance": {
+      "durationMs": 2507,
+      "frames": 361,
+      "meanBrowserFps": 144,
+      "p95FrameMs": 7.1
+    }
+  },
+  "errors": [],
+  "externalRequests": []
+}

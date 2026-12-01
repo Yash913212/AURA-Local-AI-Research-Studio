@@ -1,0 +1,146 @@
+{
+  "navigation": {
+    "samples": [
+      {
+        "ms": 0,
+        "route": "benchmark-lab",
+        "state": "settled",
+        "opacity": 1
+      },
+      {
+        "ms": 42,
+        "route": "benchmark-lab",
+        "state": "exiting",
+        "opacity": 1
+      },
+      {
+        "ms": 63,
+        "route": "benchmark-lab",
+        "state": "exiting",
+        "opacity": 0.994524
+      },
+      {
+        "ms": 84,
+        "route": "benchmark-lab",
+        "state": "exiting",
+        "opacity": 0.924219
+      },
+      {
+        "ms": 105,
+        "route": "benchmark-lab",
+        "state": "exiting",
+        "opacity": 0.795752
+      },
+      {
+        "ms": 125,
+        "route": "benchmark-lab",
+        "state": "exiting",
+        "opacity": 0.623818
+      },
+      {
+        "ms": 146,
+        "route": "benchmark-lab",
+        "state": "exiting",
+        "opacity": 0.418378
+      },
+      {
+        "ms": 167,
+        "route": "benchmark-lab",
+        "state": "exiting",
+        "opacity": 0.18195
+      },
+      {
+        "ms": 174,
+        "route": "model-arena",
+        "state": "entering",
+        "opacity": 0.15
+      },
+      {
+        "ms": 188,
+        "route": "model-arena",
+        "state": "entering",
+        "opacity": 0.192648
+      },
+      {
+        "ms": 216,
+        "route": "model-arena",
+        "state": "entering",
+        "opacity": 0.351766
+      },
+      {
+        "ms": 243,
+        "route": "model-arena",
+        "state": "entering",
+        "opacity": 0.496154
+      },
+      {
+        "ms": 264,
+        "route": "model-arena",
+        "state": "entering",
+        "opacity": 0.596596
+      },
+      {
+        "ms": 285,
+        "route": "model-arena",
+        "state": "entering",
+        "opacity": 0.687588
+      },
+      {
+        "ms": 306,
+        "route": "model-arena",
+        "state": "entering",
+        "opacity": 0.770683
+      },
+      {
+        "ms": 327,
+        "route": "model-arena",
+        "state": "entering",
+        "opacity": 0.843613
+      },
+      {
+        "ms": 348,
+        "route": "model-arena",
+        "state": "entering",
+        "opacity": 0.905396
+      },
+      {
+        "ms": 368,
+        "route": "model-arena",
+        "state": "entering",
+        "opacity": 0.954096
+      },
+      {
+        "ms": 389,
+        "route": "model-arena",
+        "state": "entering",
+        "opacity": 0.987085
+      },
+      {
+        "ms": 403,
+        "route": "model-arena",
+        "state": "settled",
+        "opacity": 1
+      },
+      {
+        "ms": 861,
+        "route": "model-arena",
+        "state": "settled",
+        "opacity": 1
+      }
+    ]
+  },
+  "images": [
+    "model-arena.png",
+    "benchmark-lab.png",
+    "temperature-lab.png",
+    "reliability-center.png",
+    "quantization-studio.png",
+    "mobile-menu.png"
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 390,
+    "visibleWidth": 390,
+    "menuHeight": 844
+  }
+}

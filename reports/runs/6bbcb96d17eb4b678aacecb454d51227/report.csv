@@ -1,0 +1,16 @@
+﻿model,prompt,category,schema,expected,temperature,repetition,success,response,error,schema_valid,latency,ttft,tokens_per_second,output_tokens,prompt_tokens,prompt_tokens_per_second,load_seconds,resource_samples,resource_errors,system_cpu_mean_pct,process_cpu_mean_pct,ollama_cpu_mean_pct,system_ram_peak_mib,process_ram_peak_mib,ollama_ram_peak_mib,gpu_peak_mib
+llama3.2:1b,What is photosynthesis? Explain in one paragraph.,qa,,,0,1,True,"Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of glucose, a type of sugar. This process occurs in specialized organelles called chloroplasts, which",,,0.6597082000007504,0.0363761999997223,77.01477881515972,48,35,888.5203174979268,0.0047221,3,[],32.55,8.899999999999999,9.191854144484388,11538.76953125,81.34765625,95.99609375,2007.0078125
+llama3.2:1b,"If A > B and B > C, what can we conclude about A and C? Explain your reasoning.",reasoning,,,0,1,True,"If A > B and B > C, we can conclude that A > C.
+
+This is because the relationship of greater than (>) is a transitive property. In other words, if A is greater than B, and B is greater",,,0.6526301000012609,0.028229200001078425,76.88204852218287,48,47,1551.6349635078443,0.0054457,3,[],31.35,0.0,15.337776224202756,11538.7578125,81.4921875,96.171875,2007.0078125
+llama3.2:1b,Write a Python function to reverse a string without using built-in reverse methods.,code,,,0,1,True,"**Reversing a String without Built-in Reverse Methods**
+=====================================================
+
+Here's a Python function that reverses a string without using built-in reverse methods. This function uses a simple iterative approach to build the reversed string.
+
+```python
+",,,0.6561467000010452,0.026871600000959006,76.27207520426614,48,40,1184.6235858555945,0.0041852,3,[],51.650000000000006,3.05,6.168689272933399,11591.5859375,81.80859375,96.23046875,2007.0078125
+llama3.2:1b,Write a haiku about technology.,creative,,,0,1,True,"Glitches in the night
+Pixels dance with anxious eyes
+Digital dreams fade",,,0.2288155000005645,0.028546200001073885,79.72335994100472,16,32,604.9606775559589,0.0042356,2,[],47.8,18.1,12.172245255422451,11617.52734375,82.1640625,96.375,2007.0078125
+llama3.2:1b,Summarize the concept of machine learning in 3 sentences.,summarization,,,0,1,True,"Machine learning is a subfield of artificial intelligence that enables computers to learn from data without being explicitly programmed, allowing them to improve their performance on a task over time through experience and iteration. This is achieved through algorithms that analyze patterns and relationships in",,,0.6527413999992859,0.026917400000456837,76.6959389500326,48,38,1060.4453870625662,0.0048236,3,[],41.25,6.1,12.256942861878795,11634.7265625,82.8515625,96.45703125,2007.0078125

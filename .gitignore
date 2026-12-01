@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Reports (generated data — uncomment to track in git)
+# reports/
+
+# OS
+.DS_Store
+Thumbs.db
+data/
+frontend/node_modules/
+.pytest_cache/
+__pycache__/
+*.tsbuildinfo
+.qa/
+
+# Local secrets and installation caches
+.env
+.env.*
+!.env.example
+wheelhouse/
+
+# Publish only experiment bundles referenced in the documentation
+reports/runs/*
+!reports/runs/1f68f7ac65f64bc69e6f0e1babfa2cb5/
+!reports/runs/48f36c68a25243fcb68dc2543e4b6a38/
+!reports/runs/53060ae3f3544b00b959a55f5479a9ae/
+!reports/runs/6bbcb96d17eb4b678aacecb454d51227/
+!reports/runs/7c0fb998b5b14e838cc38ed90fc844b8/
+!reports/runs/bb3264c89f164de784472ae21b5ed37c/
+!reports/runs/c5d7d8245cb9404a95076789227548bf/
+!reports/runs/fe42836da381479c95c0485124416efe/

@@ -1,0 +1,15 @@
+.experience-renderer,.world-fallback,.world-projections{position:absolute;inset:0;overflow:hidden}
+.experience-renderer{width:100%;height:100%;touch-action:pan-y;isolation:isolate}
+.experience-renderer canvas{display:block;touch-action:pan-y}
+.world-projections{pointer-events:none;z-index:1}
+.world-model-label,.world-metric-label,.fallback-models button{font:500 10px/1.2 'IBM Plex Mono',monospace;letter-spacing:.055em;color:#c5e1e7;border:0;white-space:nowrap}
+.world-model-label,.world-metric-label{position:absolute;top:0;left:0}
+.world-model-label,.fallback-models button{background:rgba(7,16,24,.82);border-bottom:1px solid;padding:7px 9px;pointer-events:auto;cursor:pointer}
+.world-model-label:hover,.world-model-label:focus-visible,.fallback-models button:hover,.fallback-models button:focus-visible{color:white;background:#183038;outline:1px solid #a4d5db}
+.world-metric-label{color:#d1e5e9;text-shadow:0 1px 3px #07151a;text-align:center}
+.world-metric-label span{display:block;color:#c1d3d7;font-size:.85em;margin-bottom:2px}
+.world-projections [hidden]{display:none!important}
+.world-fallback{background:radial-gradient(ellipse at 70% 47%,#13272f 0%,#091118 36%,#05080e 75%)}
+.world-static-plate,.fallback-models{position:absolute;top:49%;left:69%;width:min(49vw,71vh);transform:translate(-50%,-50%)}
+.fallback-models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;gap:38px 16px}
+@media(max-width:759px){.world-static-plate,.fallback-models{left:53%;top:36%;width:78vw}.world-model-label{font-size:9px;padding:6px;max-width:24vw;overflow:hidden;text-overflow:ellipsis}.world-metric-label{font-size:8px}}
