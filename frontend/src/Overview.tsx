@@ -22,9 +22,9 @@ export default function Overview({overview,history,go,openChat,openReport}:Props
  const gpuPct=(m:Metrics)=>m.gpu_used_mb!=null&&m.gpu_total_mb?100*m.gpu_used_mb/m.gpu_total_mb:null
  const ramTotal=hw?.ram_total_gb??null
  const cards=[
-   {label:'CPU utilization',icon:Cpu,value:metrics?.cpu_percent??null,digits:0,unit:'%',sub:hw?.cpu||'System processor',ratio:metrics?.cpu_percent,values:history.map(m=>m.cpu_percent),color:'#51e1eb',tip:'CPU use across the system, measured during the sampling interval.'},
-   {label:'System memory',icon:MemoryStick,value:ramTotal!=null&&metrics?.ram_percent!=null?ramTotal*metrics.ram_percent/100:null,digits:1,unit:ramTotal!=null?'/ '+num(ramTotal,1)+' GiB':'GiB',sub:'Host RAM in use',ratio:metrics?.ram_percent,values:history.map(m=>m.ram_percent),color:'#a28aff',tip:'Total host memory minus available memory. Shared with local model workloads.'},
-   {label:'GPU memory',icon:CircuitBoard,value:metrics?.gpu_used_mb!=null?metrics.gpu_used_mb/1024:null,digits:1,unit:metrics?.gpu_total_mb?'/ '+num(metrics.gpu_total_mb/1024,1)+' GiB':'GiB',sub:hw?.gpu||'Device measurement unavailable',ratio:metrics?gpuPct(metrics):null,values:history.map(gpuPct),color:'#75a7ff',tip:'Device-wide GPU memory in use, including other applications.'}
+   {label:'CPU utilization',icon:Cpu,value:metrics?.cpu_percent??null,digits:0,unit:'%',sub:hw?.cpu||'System processor',ratio:metrics?.cpu_percent,values:history.map(m=>m.cpu_percent),color:'var(--aura-accent)',tip:'CPU use across the system, measured during the sampling interval.'},
+   {label:'System memory',icon:MemoryStick,value:ramTotal!=null&&metrics?.ram_percent!=null?ramTotal*metrics.ram_percent/100:null,digits:1,unit:ramTotal!=null?'/ '+num(ramTotal,1)+' GiB':'GiB',sub:'Host RAM in use',ratio:metrics?.ram_percent,values:history.map(m=>m.ram_percent),color:'var(--aura-sage)',tip:'Total host memory minus available memory. Shared with local model workloads.'},
+   {label:'GPU memory',icon:CircuitBoard,value:metrics?.gpu_used_mb!=null?metrics.gpu_used_mb/1024:null,digits:1,unit:metrics?.gpu_total_mb?'/ '+num(metrics.gpu_total_mb/1024,1)+' GiB':'GiB',sub:hw?.gpu||'Device measurement unavailable',ratio:metrics?gpuPct(metrics):null,values:history.map(gpuPct),color:'var(--aura-clay)',tip:'Device-wide GPU memory in use, including other applications.'}
  ]
  return <>
  <Observatory overview={overview} go={go}/>

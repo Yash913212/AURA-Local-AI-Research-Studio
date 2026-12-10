@@ -102,6 +102,16 @@ try{
   await page.getByLabel('Temperature',{exact:true}).focus()
   await page.keyboard.press('Tab')
   assert.equal(await page.locator(':focus').getAttribute('type'),'number')
+  // A refresh failure must remain visible even with previously loaded settings.
+  const temperatureBefore=await page.getByLabel('Temperature',{exact:true}).inputValue()
+  const settingsFailure=route=>route.fulfill({status:503,json:{detail:'Settings temporarily unavailable'}})
+  await page.route('**/api/settings',settingsFailure)
+  await page.getByRole('button',{name:'Refresh local data'}).click()
+  await page.getByRole('alert').filter({hasText:'Settings temporarily unavailable'}).waitFor()
+  assert.equal(await page.getByLabel('Temperature',{exact:true}).inputValue(),temperatureBefore)
+  await page.unroute('**/api/settings',settingsFailure)
+  await page.getByRole('button',{name:'Refresh local data'}).click()
+  await page.getByRole('alert').filter({hasText:'Settings temporarily unavailable'}).waitFor({state:'hidden'})
   for(const width of [768,390]){
     await page.setViewportSize({width,height:844})
     for(const name of ['Overview','AI Playground','Model Arena','Reports']){

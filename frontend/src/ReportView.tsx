@@ -33,7 +33,7 @@ type Inventory = {tag:string;parameter_count:string;quantization:string;size_gib
 function Quantization({report}:{report:Report}) {
   const records=(report as Report & {inventory?:Inventory[]}).inventory??[]
   return <section className="lab-panel quant-weight-panel"><header><div><span className="lab-kicker">Recorded manifest metadata</span><h2>Weight footprint</h2></div><Layers3 size={20}/></header>
-    <ResearchPlot label="Installed disk size (GiB)" points={records.map(r=>({x:r.tag,y:finite(r.size_gib)}))} bars color="#ae8cff" small/>
+    <ResearchPlot label="Installed disk size (GiB)" points={records.map(r=>({x:r.tag,y:finite(r.size_gib)}))} bars color="var(--aura-sage)" small/>
     <div className="lab-metadata-list">{records.map(m=><span key={m.tag}><code>{m.tag}</code><b>{m.quantization}</b><small>{m.parameter_count} · {num(m.size_gib,2)} GiB</small></span>)}</div>
     {report.status==='pending'&&<p className="lab-caption">Performance and accuracy comparisons require matched checkpoint variants.</p>}
   </section>
@@ -46,6 +46,7 @@ function TrialCard({row,index,opened}:{row:Trial;index:number;opened:boolean}) {
     <div className="lab-trial-body"><p>{row.prompt}</p><pre>{row.error||row.response||'Empty output'}</pre>
     {Array.isArray(row.validation_errors)&&row.validation_errors.length>0&&<p>{row.validation_errors.join(' · ')}</p>}
     <div className="lab-evidence-tags"><span>T {num(row.temperature)}</span><span>{num(row.output_tokens,0)} tokens</span><span>{num(row.tokens_per_second)} tok/s</span>
+      {row.done_reason==='length'&&<span className="token-limit">Output limit reached</span>}
       {row.schema_valid!=null&&<span>Schema {row.schema_valid?'valid':'invalid'}</span>}
       {typeof row.correct==='boolean'&&<span>Answer key {row.correct?'matched':'missed'}</span>}
       <span>Host RAM {num(row.system_ram_peak_mib,0)} MiB</span><span>Device VRAM {num(row.gpu_peak_mib,0)} MiB</span></div></div>

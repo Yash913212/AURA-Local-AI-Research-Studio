@@ -15,24 +15,39 @@ export function useScrollStory(root:RefObject<HTMLElement|null>, world:RefObject
     if(!section)return
     const stage=section.querySelector<HTMLElement>('.story-stage')!
     const masthead=()=>Number.parseFloat(getComputedStyle(stage).top)||0
-    const sync=(timeline:ScrollTrigger)=>{
+    let previousChapter=-1
+    const paint=()=>{
+      const value=world.current.progress
+      section.style.setProperty('--journey',String(value/4))
+      const next=Math.round(value)
+      if(next!==previousChapter){previousChapter=next;showChapter(next)}
+    }
+    // Ease the scene, never the native wheel/touch scroll position. quickTo
+    // reuses one tween and becomes idle once the camera catches up.
+    const follow=gsap.quickTo(world.current,'progress',{duration:.24,ease:'power2.out',onUpdate:paint})
+    const sync=(timeline:ScrollTrigger,immediate=false)=>{
       const value=timeline.progress*4
-      world.current.progress=reduced?Math.round(value):value
-      section.style.setProperty('--journey',String(timeline.progress))
-      stage.style.setProperty('--travel',String(value-Math.round(value)))
-      showChapter(Math.round(value))
+      if(reduced||immediate){
+        follow.tween.pause()
+        world.current.progress=reduced?Math.round(value):value
+        paint()
+      }else follow(value)
     }
     // The browser pins the stage with position:sticky. ScrollTrigger measures
     // that same interval, including toolbar and viewport changes on mobile.
     const story=ScrollTrigger.create({
       trigger:section,start:()=>`top top+=${masthead()}`,
       end:()=>`+=${Math.max(1,section.offsetHeight-stage.offsetHeight)}`,
-      onUpdate:sync,onRefresh:sync,invalidateOnRefresh:true
+      onUpdate:timeline=>sync(timeline),onRefresh:timeline=>sync(timeline,true),invalidateOnRefresh:true
     })
     trigger.current=story
-    const resize=new ResizeObserver(()=>story.refresh())
+    let resizeFrame=0
+    const resize=new ResizeObserver(()=>{
+      cancelAnimationFrame(resizeFrame)
+      resizeFrame=requestAnimationFrame(()=>story.refresh())
+    })
     resize.observe(stage)
-    return ()=>{resize.disconnect();story.kill();trigger.current=null}
+    return ()=>{resize.disconnect();cancelAnimationFrame(resizeFrame);follow.tween.kill();story.kill();trigger.current=null}
   },[root,world,reduced])
   const jump=useCallback((chapter:number)=>{
     const story=trigger.current

@@ -6,13 +6,13 @@ import {Field} from './ui'
 import {num, when} from './api'
 
 export type PlotPoint = {x:string|number; y:number|null}
-const ink = '#93a2bb'
-const chartTooltip = {background:'#111729', border:'1px solid #42506a', color:'#f6f8ff', borderRadius:8, fontSize:12}
+const ink = 'var(--aura-muted)'
+const chartTooltip = {background:'var(--aura-raised)', border:'1px solid var(--aura-line-strong)', color:'var(--aura-ink)', borderRadius:4, fontSize:12}
 const tick = {fill:ink, fontSize:10}
 export const finite = (value:unknown):number|null =>
   typeof value === 'number' && Number.isFinite(value) ? value : null
 
-export const ResearchPlot = memo(function ResearchPlot({points, label, color='#51dedb', bars=false, small=false, live=false}: {
+export const ResearchPlot = memo(function ResearchPlot({points, label, color='var(--aura-accent)', bars=false, small=false, live=false}: {
   points:PlotPoint[];label:string;color?:string;bars?:boolean;small?:boolean;live?:boolean
 }) {
   const id = useId().replace(/:/g,'')
@@ -21,10 +21,10 @@ export const ResearchPlot = memo(function ResearchPlot({points, label, color='#5
   const chartProps = {data:points, margin:{top:10,right:12,bottom:0,left:small?-20:0}}
   const animate = !reduced && mode !== 'performance' && !live
   const axes = <>
-    <CartesianGrid stroke="#849cb01e" strokeDasharray="3 5" vertical={false}/>
+    <CartesianGrid stroke="var(--aura-line)" strokeDasharray="3 5" vertical={false}/>
     <XAxis dataKey="x" tickLine={false} axisLine={false} tick={tick} interval="preserveStartEnd" minTickGap={20}/>
     <YAxis tickLine={false} axisLine={false} tick={tick} width={48} tickFormatter={n=>num(n)}/>
-    <Tooltip contentStyle={chartTooltip} cursor={{stroke:'#51627d',fill:'#ffffff08'}}/>
+    <Tooltip contentStyle={chartTooltip} cursor={{stroke:'var(--aura-line-strong)',fill:'var(--aura-accent-soft)'}}/>
   </>
   return <div className={'lab-plot'+(small?' small':'')} role="img" aria-label={label+' chart, '+points.filter(p=>p.y !== null).length+' recorded samples'}>
     <ResponsiveContainer width="100%" height="100%" minWidth={0} debounce={60}>
@@ -49,5 +49,5 @@ export function ModelHistory({reports, metric='tokens_per_second_mean', label='G
   })
   return <section className="lab-panel lab-history-plot"><header><div><span className="lab-kicker">{label}</span><h2>Model history</h2></div>
     {models.length>0&&<Field label="History model"><select value={model} onChange={e=>setSelected(e.target.value)}>{models.map(m=><option key={m}>{m}</option>)}</select></Field>}
-    </header><ResearchPlot points={points} label={label} color="#a48aff"/><small>Per-run observations in recorded order. Experiment settings may differ.</small></section>
+    </header><ResearchPlot points={points} label={label} color="var(--aura-sage)"/><small>Per-run observations in recorded order. Experiment settings may differ.</small></section>
 }

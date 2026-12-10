@@ -22,6 +22,17 @@ from structured.validator import validate_json_response
 GOOD = '{"task_name":"review","priority":"high"}'
 
 
+@pytest.mark.parametrize("schema,response", [(None, "amber"), ("TaskExtraction", GOOD)])
+def test_trial_retains_token_limit_stop_reason(schema, response):
+    class LimitedClient:
+        def chat(self, *args, **kwargs):
+            return InferenceResult(response, "local", done_reason="length")
+
+    prompt = lab.TrialPrompt("test", "test", schema=schema)
+    row = runner.run_trial(LimitedClient(), "local", prompt, 0, {}, 1, False)
+    assert row["done_reason"] == "length"
+
+
 @pytest.mark.parametrize(("value", "valid"), [
     (GOOD, True), ("```json\n" + GOOD + "\n```", True), ("Answer: " + GOOD, True),
     ("", False), ("{}", False), ('{"task_name":true,"priority":"high"}', False),

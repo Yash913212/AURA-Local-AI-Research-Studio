@@ -1,0 +1,148 @@
+/* AURA's shared architectural palette. Scoped rules also cover lazy workspaces. */
+:root {
+  --aura-bg:#101210;
+  --aura-panel:#191c17;
+  --aura-raised:#20241d;
+  --aura-input:#12150f;
+  --aura-ink:#f3ebdb;
+  --aura-muted:#b1b5a6;
+  --aura-accent:#d8be8c;
+  --aura-accent-bright:#f0dfbd;
+  --aura-accent-soft:#d8be8c14;
+  --aura-line:#c7b99730;
+  --aura-line-strong:#c7b99766;
+  --aura-sage:#aac3a5;
+  --aura-clay:#db9d86;
+  --aura-danger:#f1a399;
+  --aura-radius:4px;
+  --bg:var(--aura-bg);--side:var(--aura-bg);--surface:var(--aura-panel);
+  --fg:var(--aura-ink);--muted:var(--aura-muted);--edge:var(--aura-line);
+  --cyan:var(--aura-accent);--cyan-bright:var(--aura-accent-bright);
+  --violet:var(--aura-accent);--mint:var(--aura-sage);--amber:var(--aura-clay);
+}
+::selection {background:#d8be8c40;color:var(--aura-ink)}
+html {scrollbar-color:var(--aura-line-strong) var(--aura-bg);scrollbar-gutter:stable}
+html .spatial-shell :is(.aw-transcript,.aw-history-scroll,.report-list,.table-scroll) {overscroll-behavior:contain;scrollbar-width:thin}
+html .spatial-shell .chapter-content {animation:aura-chapter-reveal .28s ease-out}
+@keyframes aura-chapter-reveal {from{opacity:.35}to{opacity:1}}
+html .spatial-shell .research-workspace {
+  --lab-cyan:var(--aura-accent);--lab-violet:var(--aura-sage);
+  --lab-text:var(--aura-ink);--lab-muted:var(--aura-muted);
+  --lab-edge:var(--aura-line);--lab-surface:var(--aura-panel);
+}
+html .spatial-shell :is(.aw-pane,.panel,.glow-border,.lab-console,.lab-panel,.lab-report-heading) {
+  background:var(--aura-panel);border:1px solid var(--aura-line);
+  border-radius:var(--aura-radius);box-shadow:none;color:var(--aura-ink);
+}
+html .spatial-shell :is(.aw-pane-head,.panel-heading,.lab-console-head) {
+  background:transparent;border-color:var(--aura-line);
+}
+html .spatial-shell :is(.lab-console-head,.aw-core-stage,.lab-core-wrap) {
+  background:radial-gradient(ellipse at 75% 90%,#d8be8c0c,transparent 65%),var(--aura-panel);
+}
+html .spatial-shell .lab-console-head::after {background:var(--aura-accent)}
+html .spatial-shell .spatial-heading {border-radius:var(--aura-radius);min-height:216px}
+.workspace-eyebrow {display:flex;align-items:center;gap:10px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.15em;color:var(--aura-accent);margin-bottom:16px}
+.workspace-eyebrow::before {content:'';width:20px;height:1px;background:currentColor}
+html .spatial-shell :is(.lab-console-heading h2,.lab-report-heading h2,.report-archive header h2,.aw-chat-empty h3) {
+  font-family:var(--display);font-weight:400;letter-spacing:-.015em;
+  font-size:clamp(28px,3vw,42px);line-height:1.12;color:var(--aura-ink);
+}
+html .spatial-shell :is(.aw-pane-head h2,.panel-heading h2,.lab-panel>header h2) {
+  font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:0;
+}
+html .spatial-shell :is(.aw-pane-head h2 svg,.region-heading h2 svg,.all-reports,.text-button,
+  .aw-upload-art,.aw-embedding svg,.aw-grounded h3 svg,.aw-mode-name svg,.aw-models svg,
+  .aw-history-scroll button.current svg,.aw-message.assistant .message-heading b) {color:var(--aura-accent)}
+html .spatial-shell :is(.aw-note,.aw-caption,.aw-tags code,.aw-count,.aw-settings-toggle,
+  .aw-inspector-body .field span,.aw-settings-body .field span,.aw-doc-body .field span,
+  .aw-last-run h3,.aw-last-run dl>div,.aw-file small,.aw-dropzone p,.aw-embedding,
+  .aw-mode small,.aw-source summary span,.aw-chat-empty p,.reading h3,.reading-detail,
+  .reading-value>span,.sample-note,.model-info small,.model-size,.panel-foot,.stats-inline,
+  .aw-message .stats-inline,.aw-message .message-heading,.lab-instrument-head,
+  .lab-advanced summary,.validation-log summary,.lab-launch p,.heat-values,
+  .aw-message.user .message-heading b,.aw-history-scroll button,.icon-btn) {color:var(--aura-muted)}
+html .spatial-shell :is(.aw-last-run dd,.aw-message .markdown,.aw-message .prewrap,.aw-reduce,
+  .aw-source p,.aw-embedding code,.model-info b,.activity-list b) {color:var(--aura-ink)}
+html .spatial-shell .workspace :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select) {
+  color:var(--aura-ink);background:var(--aura-input);border:1px solid var(--aura-line-strong);
+  border-radius:var(--aura-radius);min-height:38px;
+}
+html .spatial-shell :is(input,select,textarea) {accent-color:var(--aura-accent)}
+html .spatial-shell :is(button,a,input,textarea,select,summary):focus-visible {
+  outline:2px solid var(--aura-accent);outline-offset:4px;
+}
+html .spatial-shell .workspace :is(.primary,.aw-send),
+html .spatial-shell .research-workspace :is(.primary,.chosen .lab-model-check) {
+  background:var(--aura-accent);color:var(--aura-input);border-color:var(--aura-accent);
+  border-radius:var(--aura-radius);box-shadow:none;
+}
+html .spatial-shell .workspace :is(.primary,.aw-send):hover:not(:disabled) {background:var(--aura-accent-bright)}
+html .spatial-shell :is(.secondary,.framed,.aw-mini-button,.aw-starters button,.download-links a) {
+  color:var(--aura-accent);background:transparent;border:1px solid var(--aura-line-strong);
+  border-radius:var(--aura-radius);box-shadow:none;
+}
+html .spatial-shell :is(.secondary,.framed,.aw-mini-button,.aw-starters button,.download-links a):hover:not(:disabled) {
+  color:var(--aura-accent-bright);background:var(--aura-accent-soft);border-color:var(--aura-accent);
+}
+html .spatial-shell :is(.lab-launch,.weight-footprints>div>div,.lab-count-grid>div,.archive-totals>div,
+  .aw-mode,.aw-dropzone,.lab-trial,.aw-composer,.aw-composer::after,.markdown pre,.validation-log pre,.lab-trial pre) {
+  background:var(--aura-input);border-color:var(--aura-line);color:var(--aura-ink);
+  border-radius:var(--aura-radius);
+}
+html .spatial-shell :is(.lab-count-grid,.archive-totals) {background:var(--aura-line);border-color:var(--aura-line);border-radius:var(--aura-radius)}
+html .spatial-shell :is(.aw-mode.selected,.aw-file.chosen,.lab-model.chosen,.lab-tabs button[aria-pressed=true],
+  .aw-history-scroll button.current,.report-list button.active,.research-workspace tr.highlight) {
+  color:var(--aura-ink);background:var(--aura-accent-soft);border-color:var(--aura-line-strong);
+}
+html .spatial-shell :is(.lab-model,.arena-emblem,.aw-file,.aw-source,.aw-tags code,.aw-starters button,
+  .lab-evidence-tags span,.lab-metadata-list>span,.count,.quant,.aw-chat-symbol) {
+  background:var(--aura-input);color:var(--aura-muted);border-color:var(--aura-line);border-radius:var(--aura-radius);
+}
+html .spatial-shell .lab-model.chosen {border-color:var(--aura-accent);background:var(--aura-accent-soft);color:var(--aura-ink)}
+html .spatial-shell .arena-emblem {color:var(--aura-accent)}
+html .spatial-shell .lab-model:hover {border-color:var(--aura-line-strong);transform:translateY(-2px);box-shadow:none}
+html .spatial-shell :is(.aw-mode:focus-within,.aw-dropzone:focus-within) {outline-color:var(--aura-accent)}
+html .spatial-shell :is(.aw-dropzone.over,.aw-dropzone:focus-within) {background:var(--aura-accent-soft);border-color:var(--aura-accent)}
+html .spatial-shell .aw-upload-art>span {color:var(--aura-accent);background:var(--aura-panel);border-color:var(--aura-line-strong)}
+html .spatial-shell .aw-message.message.user {background:var(--aura-raised);border:1px solid var(--aura-line);border-radius:var(--aura-radius)}
+html .spatial-shell .aw-composer {border:1px solid var(--aura-line-strong);box-shadow:none}
+html .spatial-shell .aw-composer::before {background:var(--aura-accent-soft);animation:none}
+html .spatial-shell .aw-composer:focus-within {border-color:var(--aura-accent)}
+html .spatial-shell .workspace .aw-composer textarea {background:transparent;border:0;box-shadow:none}
+html .spatial-shell .aw-chat-symbol {color:var(--aura-accent);box-shadow:none}
+html .spatial-shell .aw-mode-preview,
+html .spatial-shell .aw-mode:is(.balanced,.performance) .aw-mode-preview {
+  background:radial-gradient(ellipse at 55% 90%,#d8be8c1c,transparent 75%),var(--aura-panel);color:var(--aura-accent);
+}
+html .spatial-shell .aw-mode-preview i {border-color:var(--aura-line-strong)}
+html .spatial-shell :is(.aw-light,.aw-phase::before,.arena-available i,.status-pulse,.status-pulse:after) {background:var(--aura-sage);box-shadow:none}
+html .spatial-shell :is(.aw-light.active,.aw-playground:is([data-phase=thinking],[data-phase=generating]) .aw-phase::before) {background:var(--aura-accent);box-shadow:none}
+html .spatial-shell :is(.aw-playground[data-phase=error] .aw-phase::before,.status-pulse.offline) {background:var(--aura-danger)}
+html .spatial-shell :is(.lab-success,.connection.online,.aw-phase) {color:var(--aura-sage)}
+html .spatial-shell .lab-failed {color:var(--aura-danger)}
+html .spatial-shell .error {background:#f1a3990c;border-color:#f1a39955;color:var(--aura-danger);border-radius:var(--aura-radius)}
+html .spatial-shell :is(.notice,.lab-report-note) {background:var(--aura-accent-soft);border-color:var(--aura-line-strong);color:var(--aura-accent-bright);border-radius:var(--aura-radius)}
+html .spatial-shell :is(.metric-help span,.toast) {background:var(--aura-raised);border-color:var(--aura-line-strong);color:var(--aura-ink);border-radius:var(--aura-radius)}
+html .spatial-shell :is(.model-icon,.activity-icon) {background:var(--aura-accent-soft);border-color:var(--aura-line);color:var(--aura-accent);border-radius:var(--aura-radius)}
+html .spatial-shell :is(.model-row,.activity-list button,.report-list button):hover {background:var(--aura-accent-soft)}
+html .spatial-shell :is(.lab-trial summary,.research-workspace th,.research-workspace td,.aw-last-run,.aw-core-stage,.aw-history-scroll button) {border-color:var(--aura-line)}
+html .spatial-shell .research-workspace table {color:var(--aura-ink)}
+html .spatial-shell .research-workspace .table-scroll tr.highlight td:nth-child(2) {color:var(--aura-accent)}
+html .spatial-shell .bench-instrument .lab-readout {color:var(--aura-accent);background:none}
+html .spatial-shell .lab-monitor progress::-webkit-progress-value {background:var(--aura-accent)}
+html .spatial-shell .progress-orbit .arc {stroke:var(--aura-accent)}
+html .spatial-shell .neural-core img {filter:sepia(.85) saturate(.45)}
+html .spatial-shell .lab-monitor progress::-webkit-progress-bar {background:var(--aura-raised)}
+html .spatial-shell .heat-track {background:linear-gradient(90deg,var(--aura-sage),var(--aura-accent),var(--aura-clay))}
+html .spatial-shell .weight-footprints i {background:var(--aura-accent)}
+html .spatial-shell .archive-mark {background:var(--aura-accent)}
+html .spatial-shell .archive-mark:is(.temperature,.quantization) {background:var(--aura-clay)}
+html .spatial-shell .archive-mark:is(.reliability,.comparison) {background:var(--aura-sage)}
+html .spatial-shell .token-limit {color:var(--aura-clay);border-color:var(--aura-clay)}
+@media(max-width:759px) {
+  html .spatial-shell .spatial-heading {min-height:190px}
+  .workspace-eyebrow {font-size:9px;margin-bottom:12px}
+  html .spatial-shell .spatial-heading h1 {font-size:clamp(38px,9vw,64px)}
+  html .spatial-shell :is(.aw-pane-head h2,.panel-heading h2,.lab-panel>header h2) {font-size:21px}
+}

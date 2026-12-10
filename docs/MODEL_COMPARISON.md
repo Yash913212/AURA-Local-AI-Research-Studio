@@ -1,5 +1,13 @@
 # Model comparison
 
+## Measured four-model study
+
+The [3 December 2026 study](../reports/studies/2026-12-03/REPORT.md), reviewed on 8 December, compares `llama3.2:1b`, `llama3.2:3b`, `qwen3:4b` and `mistral:latest` at five temperatures. It includes 280 trials, strict answer compliance, reviewed answer extraction, schema validation, timing and complete outputs. Its supplementary extraction scoring is specific to this saved study; the application continues to use the strict scoring described below.
+
+Qwen led this small task set. Its temperature 1.0 block also contains a recorded token-budget failure with no visible answer. Preserve that failure when interpreting its quality and latency. The report explains the sample-size limits and three post-hoc scoring corrections.
+
+## Running a comparison
+
 Choose at least two installed conversational models in Model Arena or with the CLI compare command. Selection uses the tags and digests discovered from the local service. Every model receives the same tasks, per-task settings and at least two repetitions. Each repetition rotates model order. The full built-in study has seven tasks. A four-task study includes an instruction constraint, arithmetic reasoning, a Python code-reading question, and schema-constrained task extraction.
 
 ## Objective scoring

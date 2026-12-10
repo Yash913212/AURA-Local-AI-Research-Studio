@@ -84,6 +84,18 @@ try{
    await page.waitForTimeout(900);await shot('scroll-'+i*25)
    result.chapters.push({percent:i*25,heading:await title(),camera:await camera()})
  }
+ // A quick direction change must settle at the latest native scroll position.
+ await page.evaluate(async([start,length])=>{
+   for(const progress of [.15,.85,.4,.75,.25]){
+     scrollTo({top:start+length*progress,behavior:'instant'})
+     await new Promise(resolve=>setTimeout(resolve,60))
+   }
+ },range)
+ await page.waitForFunction(()=>{
+   const journey=Number(document.querySelector('.scroll-story')?.style.getPropertyValue('--journey'))
+   return document.querySelector('.story-stage')?.dataset.chapter==='1'&&Math.abs(journey-.25)<.002
+ })
+ result.scrollReversal=true
  await atChapter(2)
  const modelSelect=page.getByLabel('Explore installed model')
  const tags=await modelSelect.locator('option').allTextContents()

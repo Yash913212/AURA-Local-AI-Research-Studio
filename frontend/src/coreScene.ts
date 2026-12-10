@@ -68,10 +68,10 @@ const surfaceFragment = /* glsl */`
     float fine=strand(field*89.,.057);
     float broad=strand(field*19.,.036);
     float flow=pow(.5+.5*cos(ang*3.-vUV.y*12.566-uTime*.35),4.);
-    vec3 shadow=mix(vec3(.014,.026,.065),c*.17,.25+light*.75);
+    vec3 shadow=mix(vec3(.018,.025,.014),c*.17,.25+light*.75);
     vec3 glow=c*(.12+light*.44+rim*.58);
     vec3 col=shadow + glow*(fine*.84+broad*.28);
-    col+=mix(c,vec3(.92,.97,1.),.64)*(rim*.56+glint*.49+fine*flow*(.12+.12*uEnergy));
+    col+=mix(c,vec3(1.,.94,.80),.64)*(rim*.56+glint*.49+fine*flow*(.12+.12*uEnergy));
     col+=c*light*light*.08;
     gl_FragColor=vec4(col,1.);
   }
@@ -90,7 +90,7 @@ const particleVertex = /* glsl */`
     float approach=fract(lane.z*7.-uTime*.26);
     p*=1.+uGather*approach*approach*.34;
     float pulse=.5+.5*sin(u*7.+lane.y*3.-uTime*1.14);
-    vTint=mix(iris(p,u),vec3(.88,.96,1.),.36+lane.z*.42);
+    vTint=mix(iris(p,u),vec3(1.,.94,.80),.36+lane.z*.42);
     vStrength=.32+lane.z*lane.z*.62+pulse*.15;
     vec4 mv=modelViewMatrix*vec4(p,1.);
     gl_Position=projectionMatrix*mv;
@@ -158,8 +158,8 @@ export function createCoreScene(canvas:HTMLCanvasElement, cinematic:boolean, com
   scene.add(sculpture)
   const uniforms={
     uTime:{value:0},uEnergy:{value:.1},uScale:{value:1},uWarning:{value:0},uGather:{value:0},
-    uCyan:{value:new THREE.Vector3(.16,.90,.98)},
-    uViolet:{value:new THREE.Vector3(.71,.44,1.)}
+    uCyan:{value:new THREE.Vector3(.67,.76,.65)},
+    uViolet:{value:new THREE.Vector3(.85,.75,.55)}
   }
   const skin=new THREE.Mesh(new THREE.PlaneGeometry(1,1,cinematic?190:146,cinematic?56:42),
     new THREE.ShaderMaterial({uniforms,vertexShader:surfaceVertex,fragmentShader:surfaceFragment,side:THREE.DoubleSide}))
@@ -173,9 +173,9 @@ export function createCoreScene(canvas:HTMLCanvasElement, cinematic:boolean, com
   const tracks=new THREE.Group()
   scene.add(tracks)
   const rings=[
-    {r:1.83,flat:.48,z:.35,color:0x7ba7db,alpha:.25,x:.46},
-    {r:1.93,flat:.50,z:.36,color:0xae9ade,alpha:.17,x:.46},
-    {r:1.66,flat:.77,z:-.80,color:0x82a9ed,alpha:.13,x:-.37},
+    {r:1.83,flat:.48,z:.35,color:0xd8be8c,alpha:.25,x:.46},
+    {r:1.93,flat:.50,z:.36,color:0xaac3a5,alpha:.17,x:.46},
+    {r:1.66,flat:.77,z:-.80,color:0xb9b49c,alpha:.13,x:-.37},
   ]
   const markers:THREE.Mesh<THREE.SphereGeometry,THREE.MeshBasicMaterial>[]=[]
   rings.forEach((ring,i)=>{
@@ -191,14 +191,16 @@ export function createCoreScene(canvas:HTMLCanvasElement, cinematic:boolean, com
     tracks.add(group)
   })
   const phaseWave=new THREE.Line(orbit(1.60,.82,128),new THREE.LineBasicMaterial({
-    color:0x9af7fb,transparent:true,opacity:0,depthWrite:false}))
+    color:0xf0dfbd,transparent:true,opacity:0,depthWrite:false}))
   phaseWave.rotation.z=.30
   scene.add(phaseWave)
   let time=0,yaw=0,pitch=0,speed=1,phaseTime=0,lastPhase='',accent='',width=1,height=1
-  const palette={
-    cyan:new THREE.Vector3(.28,.88,.93),sky:new THREE.Vector3(.32,.70,.96),iris:new THREE.Vector3(.98,.51,.37),
-    violet:new THREE.Vector3(.54,.65,.86),mint:new THREE.Vector3(.25,.94,.77),rose:new THREE.Vector3(.98,.39,.43),
+  const theme=getComputedStyle(document.documentElement)
+  const swatch=(name:string,fallback:string)=>{
+    const color=new THREE.Color(theme.getPropertyValue(name).trim()||fallback)
+    return new THREE.Vector3(color.r,color.g,color.b)
   }
+  const palette={sage:swatch('--aura-sage','#aac3a5'),gold:swatch('--aura-accent','#d8be8c'),ivory:swatch('--aura-accent-bright','#f0dfbd')}
   function setSize(w:number,h:number,dpr:number){
     width=w; height=h
     renderer.setPixelRatio(dpr)
@@ -228,9 +230,8 @@ export function createCoreScene(canvas:HTMLCanvasElement, cinematic:boolean, com
     pitch=THREE.MathUtils.lerp(pitch,-dy*.18,ease)
     const colorKey=state.model+'|'+state.phase
     if(accent!==colorKey){
-      const name=state.model.toLowerCase()
-      const cool=state.phase==='thinking'?palette.violet:name.includes('qwen')?palette.sky:name.includes('mistral')?palette.mint:palette.cyan
-      const warm=state.phase==='thinking'||name.includes('phi')?palette.rose:palette.iris
+      const cool=state.phase==='thinking'?palette.gold:palette.sage
+      const warm=state.phase==='completed'?palette.ivory:palette.gold
       uniforms.uCyan.value.copy(cool);uniforms.uViolet.value.copy(warm);accent=colorKey
     }
     uniforms.uWarning.value=state.phase==='error'?.67+.28*Math.cos(phaseTime*6):0

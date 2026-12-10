@@ -66,7 +66,11 @@ export function Architecture({state,quiet}:{state:RefObject<UniverseState>;quiet
     uniforms.uFarRoom.value=textures[Math.min(4,i+1)]
     uniforms.uProgress.value=p
     uniforms.uBlend.value=THREE.MathUtils.smoothstep(p-i,.38,.72)
-    if(!s.paused)uniforms.uLook.value.set(quiet?0:s.pointerX*.5,quiet?0:-s.pointerY*.5)
+    if(!s.paused){
+      const blend=quiet?1:1-Math.exp(-Math.min(dt,.1)*9)
+      uniforms.uLook.value.x=THREE.MathUtils.lerp(uniforms.uLook.value.x,quiet?0:s.pointerX*.5,blend)
+      uniforms.uLook.value.y=THREE.MathUtils.lerp(uniforms.uLook.value.y,quiet?0:-s.pointerY*.5,blend)
+    }
   })
   return <mesh frustumCulled={false} renderOrder={-50} raycast={()=>{}}>
     <planeGeometry args={[2,2]}/>

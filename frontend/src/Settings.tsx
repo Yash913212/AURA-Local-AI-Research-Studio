@@ -7,17 +7,17 @@ import {useAura} from './aura'
 import './workspaces-aura.css'
 type Props={settings?:Preferences;error:string;save:(p:Preferences)=>void;notify:(s:string)=>void;models:Model[]}
 const visualModes=[
-  {id:'cinematic',name:'Cinematic',icon:Sparkles,detail:'Full particle field and richer orbital motion.'},
+  {id:'cinematic',name:'Cinematic',icon:Sparkles,detail:'Full scene detail and richer ambient motion.'},
   {id:'balanced',name:'Balanced',icon:Aperture,detail:'Adaptive detail for everyday local inference.'},
   {id:'performance',name:'Performance',icon:Gauge,detail:'Minimal decorative motion and GPU work.'},
 ] as const
 export default function Settings(props:Props){return props.settings?<Form {...props} initial={props.settings}/>:props.error?<ErrorBox message={props.error}/>:<Loading/>}
-function Form({initial,save,notify,models}:Props & {initial:Preferences}){
+function Form({initial,save,notify,models,error:loadError}:Props & {initial:Preferences}){
   const [value,setValue]=useState(initial),[error,setError]=useState(''),[busy,setBusy]=useState(false)
   const {mode,setMode}=useAura()
   function field<K extends keyof Preferences>(key:K,v:Preferences[K]){setValue(s=>({...s,[key]:v}))}
   async function submit(){setBusy(true);setError('');try{const result=await api<Preferences>('/settings',{method:'PATCH',body:JSON.stringify(value)});setValue(result);save(result);notify('Workspace settings saved')}catch(e){setError(errorMessage(e))}finally{setBusy(false)}}
-  return <form className="aw-settings" onSubmit={e=>{e.preventDefault();submit()}}><ErrorBox message={error}/>
+  return <form className="aw-settings" onSubmit={e=>{e.preventDefault();submit()}}><ErrorBox message={error||loadError}/>
     <section className="aw-pane aw-mode-section"><header className="aw-pane-head"><h2><Monitor size={16}/>Visual quality</h2></header>
       <div className="aw-mode-grid" role="radiogroup" aria-label="Visual quality">{visualModes.map(m=><label className={'aw-mode '+m.id+(mode===m.id?' selected':'')} key={m.id}>
         <input type="radio" name="visual-mode" checked={mode===m.id} value={m.id} onChange={()=>setMode(m.id)}/><span className="aw-mode-preview" aria-hidden="true"><i/><i/><i/><m.icon size={24}/></span>

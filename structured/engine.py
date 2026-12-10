@@ -49,6 +49,7 @@ class StructuredQueryEngine:
                 "ttft": answer.time_to_first, "tokens_per_second": answer.tokens_per_sec,
                 "output_tokens": answer.tokens_generated, "prompt_tokens": answer.prompt_tokens,
                 "prompt_tokens_per_second": answer.prompt_tokens_per_sec, "load_seconds": answer.load_seconds,
+                "done_reason": getattr(answer, "done_reason", None),
             })
             if validation.success:
                 result.success = True

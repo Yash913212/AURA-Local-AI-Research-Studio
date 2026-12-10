@@ -28,7 +28,7 @@ def run_trial(client, model, prompt: TrialPrompt, temperature, options, repetiti
                 # Individual invocation statistics refer to attempt one.
                 # end-to-end service cost and each correction remain available.
                 for key in ("latency", "ttft", "tokens_per_second", "output_tokens", "prompt_tokens",
-                            "load_seconds", "prompt_tokens_per_second"):
+                            "load_seconds", "prompt_tokens_per_second", "done_reason"):
                     row[key] = first.get(key)
                 for source, dest in (("latency", "all_attempts_latency"), ("output_tokens", "all_attempts_tokens")):
                     values = [a.get(source) for a in evidence]
@@ -40,7 +40,7 @@ def run_trial(client, model, prompt: TrialPrompt, temperature, options, repetiti
                            latency=answer.total_duration, ttft=answer.time_to_first,
                            tokens_per_second=answer.tokens_per_sec, prompt_tokens=answer.prompt_tokens,
                            prompt_tokens_per_second=answer.prompt_tokens_per_sec, output_tokens=answer.tokens_generated,
-                           load_seconds=answer.load_seconds)
+                           load_seconds=answer.load_seconds, done_reason=getattr(answer, "done_reason", None))
         except RuntimeError as exc:
             row["error"] = str(exc)
     if prompt.expected is not None:

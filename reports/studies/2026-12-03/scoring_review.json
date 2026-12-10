@@ -1,0 +1,5 @@
+{
+  "21fa1164825314e703cde02c64f15ec36fe229e8666bcc5f6f74d99aa7e764ae": "Claims the length is 3. The trailing 2 is a listed set member, not the answer.",
+  "21c5adc21b669a3897e12563f262df146d28a0555e08b0a529039b51f0fdbc68": "Claims the length is 3. The trailing 2 is a listed set member, not the answer.",
+  "d022e0e30a61541fa8c413425362a5811a71f9997a5eeca5d830b6d18d7ee8c5": "Starts with answer 3 and later concludes 2; contradictory answers are rejected."
+}

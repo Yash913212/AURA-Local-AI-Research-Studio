@@ -101,7 +101,7 @@ function LabForm({kind,models,initialModel,busy,history=[],refresh,openReport}:P
     : names.slice(0,kind==='quantization'?names.length:kind==='comparison'?2:1)
   const chosen=(selected??defaults).filter(n=>names.includes(n))
   const [count,setCount]=useState(5), [reps,setReps]=useState(atLeastTwo(kind)?2:1), [warmups,setWarmups]=useState(1)
-  const [temperature,setTemperature]=useState(0), [maxTokens,setMaxTokens]=useState(128), [ctx,setCtx]=useState(2048)
+  const [temperature,setTemperature]=useState(0), [maxTokens,setMaxTokens]=useState(1024), [ctx,setCtx]=useState(4096)
   const [start,setStart]=useState('warm'), [custom,setCustom]=useState(''), [schema,setSchema]=useState(''), [single,setSingle]=useState(false)
   const [jobId,setJobId]=useState(()=>sessionStorage.getItem('job-'+kind)??''), [job,setJob]=useState<Job>(), [submitting,setSubmitting]=useState(false)
   const [error,setError]=useState(''), [report,setReport]=useState<Report>(), [archive,setArchive]=useState<Report[]>([]), [samples,setSamples]=useState<Sample[]>([])

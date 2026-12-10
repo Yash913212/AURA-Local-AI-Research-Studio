@@ -42,6 +42,8 @@ Scroll through the Atrium, Vault, Gallery, Observatory and Studio. The overview 
 
 The Gallery reads installed model metadata. Playground, Benchmark and Compare carry the selected model into a workspace. The Observatory reads completed local benchmark results. The Studio opens a fresh conversation. Live telemetry and the model inventory follow the walkthrough.
 
+All ten workspaces share one architectural theme: charcoal surfaces, ivory typography, brass actions and sage status indicators. The shared theme also covers charts, forms, reports, mobile layouts and the animated inference sculpture. Visual quality controls change motion and detail while keeping the same palette.
+
 ![AURA architectural entrance](docs/screenshots/overview-desktop.png)
 
 The environment imagery was generated with AI. The application code implements the interactive projection, navigation, inference and research workflows. Historical UI studies remain in the documentation archive.
@@ -64,6 +66,8 @@ The environment imagery was generated with AI. The application code implements t
 Use exact tags printed by the local inventory for your machine. The application never downloads models. Built-in chat commands include `/list`, `/load`, `/switch`, `/save`, `/regenerate` and `/clear`. See [Chat and CLI](docs/CHAT.md).
 
 ## Measurements
+
+The [four-model temperature study](reports/studies/2026-12-03/REPORT.md) contains 280 measured trials across five temperatures, with complete prompts, outputs and scoring notes. Qwen3 4B achieved the highest strict-answer score on the seven-task pilot, while Llama 1B had the lowest mean latency. These results describe the installed configurations on the development laptop; they are not general model rankings. [Download trial data](reports/studies/2026-12-03/trials.csv).
 
 TTFT starts just before issuing the local streaming request and ends at the first nonempty visible content chunk. Generation throughput uses Ollama's terminal token count and evaluation duration. Interval samples distinguish system utilization, Python process RSS, aggregate Ollama RSS and device-wide GPU memory. Unavailable values stay null. The experiment runner serializes workloads, records failures and rotates model order across repetitions.
 

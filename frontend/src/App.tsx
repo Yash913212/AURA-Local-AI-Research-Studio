@@ -7,6 +7,7 @@ import {takeModelHandoff} from './modelHandoff'
 import './aura-shell.css'
 import './spatial-navigation.css'
 import './architecture.css'
+import './theme.css'
 import {roomForPage,roomImage} from './rooms'
 import type {Page,Overview as OverviewData,Metrics,Settings as Preferences,LabPage} from './types'
 import {labs} from './types'
@@ -74,10 +75,10 @@ export default function App(){
     return()=>{clearTimeout(timer);window.removeEventListener('hashchange',handle)}
   },[])
   useLayoutEffect(()=>{
+    document.title=page==='Overview'?'AURA — Local AI Research Studio':page+' · AURA — Local AI Research Studio'
     if(!hasNavigated.current)return
     window.scrollTo({top:0,behavior:'instant'})
     main.current?.focus({preventScroll:true})
-    document.title=page==='Overview'?'AURA — Local AI Research Studio':page+' · AURA — Local AI Research Studio'
   },[destination,page])
   useEffect(()=>{if(!toast)return;const timer=setTimeout(()=>notify(''),3600);return()=>clearTimeout(timer)},[toast])
   function go(p:Page){setMenu(false);window.location.hash=route(p)}
@@ -90,14 +91,14 @@ export default function App(){
       <SpatialNavigation page={page} open={menu} setOpen={setMenu} go={nav} connected={overview?.connected} apiError={!!error} pending={pending} refresh={()=>{refresh();getSettings()}}/>
       <div className="workspace" inert={transition==='exiting'}>
         <main id="workspace" ref={main} tabIndex={-1} aria-label={page}>
-          {page!=='Overview'&&<div className="page-heading spatial-heading" style={{backgroundImage:`linear-gradient(90deg,#101210 15%,#10121044),url("${roomImage(roomForPage(page).id)}")`}}><div><h1>{page}</h1><p>{subtitles[page]}</p></div></div>}
+          {page!=='Overview'&&<div className="page-heading spatial-heading" style={{backgroundImage:`linear-gradient(90deg,#101210 15%,#10121044),url("${roomImage(roomForPage(page).id)}")`}}><div><span className="workspace-eyebrow">{roomForPage(page).name} / AURA workspace</span><h1>{page}</h1><p>{subtitles[page]}</p></div></div>}
           <ErrorBox message={error?'Local API unavailable. '+error:overview?.error}/>
           <Suspense fallback={<Loading/>}>
             {page==='Overview'?<Overview overview={overview} history={history} quiet={quiet} {...actions} openChat={id=>{setChatId(id);go('AI Playground')}} openReport={id=>{setReportId(id);go('Reports')}}/>:
               page==='AI Playground'?<Chat models={overview?.models??[]} initialId={chatId} initialModel={model} setInitialId={setChatId} settings={settings} {...actions}/>:
               page==='Reports'?<Reports initialId={reportId} setId={setReportId}/>:
               page==='Document Intelligence'?<Documents models={overview?.models??[]} notify={notify}/>:
-              page==='Settings'?<Settings settings={settings} error={settingsError} save={setSettings} notify={notify} models={overview?.models??[]}/>:
+              page==='Settings'?<Settings settings={settings} error={settingsError} save={value=>{setSettings(value);setSettingsError('')}} notify={notify} models={overview?.models??[]}/>:
               <Lab history={history} page={page as LabPage} kind={labs[page as LabPage]} initialModel={model} models={overview?.models??[]} busy={!!overview?.busy} refresh={refresh} openReport={id=>{setReportId(id);go('Reports')}}/>}
           </Suspense>
         </main>
