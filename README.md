@@ -1,105 +1,246 @@
 # AURA — Local AI Research Studio
 
-**Private by design. Powerful by engineering.**
+AURA is a local AI application for chatting with language models, asking questions about your documents, and comparing model responses on your own computer. It uses **Ollama** to run models and provides a web dashboard and a command-line interface.
 
-A Windows-friendly local AI workbench for chatting with installed Ollama models and measuring how they behave on your hardware. The command line and ten-page dashboard share the same inference, history and experiment code. After installing dependencies, building the frontend and making model weights available locally, the application runs on loopback.
+Use it to explore practical questions: Which model gives better answers? How much does temperature change its responses? How quickly does it respond, and how much memory does it use?
 
-## Start here
+**No cloud API key is required.** After dependencies and model files are installed, AURA can run offline.
 
-From the project root in PowerShell, with Python 3.11+, Node.js 22.12+ and a running local Ollama service:
+![AURA architectural walkthrough](docs/screenshots/overview-desktop.png)
+
+[Quick start](#quick-start-windows) · [Features](#what-you-can-do) · [Study results](#four-model-study-results) · [Documentation](#documentation)
+
+## What you can do
+
+| Workspace | What it does |
+|---|---|
+| **Overview** | Explore the interactive introduction, see installed models, and monitor hardware usage. |
+| **AI Playground** | Chat with a model, stream its answer, stop or regenerate responses, and reopen saved conversations. |
+| **Benchmark Lab** | Measure response time, time to first text, generation speed, and resource usage. |
+| **Model Arena** | Compare multiple models using the same questions and scoring rules. |
+| **Temperature Lab** | Repeat prompts at different temperatures and inspect how the answers change. |
+| **Reliability Center** | Test structured JSON output and whether a corrective retry helps. |
+| **Quantization Studio** | Compare compatible variants of the same model with different weight precision, when installed. |
+| **Document Intelligence** | Index local TXT or searchable PDF files and ask questions with supporting passage citations. |
+| **Reports** | Review settings, prompts, answers, and measurements; export JSON, CSV, or Markdown. |
+| **Settings** | Adjust context, output limits, history, GPU placement, and visual quality. |
+
+The interface shares one charcoal, ivory, brass, and sage theme. The scroll walkthrough has five chapters: **Atrium → Vault → Gallery → Observatory → Studio**. It includes native scrolling, a guided tour, keyboard navigation, reduced motion, pause controls, and a fallback when WebGL is unavailable.
+
+The architectural imagery was generated with AI. Depth projection, pointer movement, scene transitions, navigation, and research workflows are implemented in the application code.
+
+## Quick start (Windows)
+
+### 1. Install the prerequisites
+
+- **Python 3.11 or newer**
+- **Node.js 22.12 or newer**, including npm, to build the interface
+- **Git** to clone this repository
+- **Ollama** installed and running locally
+- Enough RAM and disk space for your chosen model; start with a small model
+
+The development machine has 16 GB RAM and an NVIDIA RTX 2050 with 4 GB VRAM. Requirements vary with model size and context length. Ollama can run models on the CPU, GPU, or both.
+
+### 2. Clone the project
+
+Open PowerShell and run:
+
+```powershell
+git clone https://github.com/Yash913212/AURA-Local-AI-Research-Studio.git
+cd AURA-Local-AI-Research-Studio
+```
+
+### 3. Prepare a local model
+
+Start the Ollama desktop application. If you use the command-line service instead, run `ollama serve` in a separate terminal.
+
+Download a small chat model and confirm it appears in the inventory:
+
+```powershell
+ollama pull llama3.2:1b
+ollama list
+```
+
+For document indexing, also download the embedding model:
+
+```powershell
+ollama pull nomic-embed-text:latest
+```
+
+These downloads need an internet connection. AURA discovers installed models; it does not download model weights itself. Other installed conversational models can be selected by their exact tags.
+
+### 4. Install dependencies and build the interface
+
+Run these commands from the project root:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-Push-Location frontend
-npm ci
-npm run build
-Pop-Location
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
 .\.venv\Scripts\python.exe main.py doctor
+```
+
+The development requirements include the application, PDF support, and test tools. Calling the virtual environment's Python directly avoids PowerShell activation-policy changes. See [Installation](docs/INSTALLATION.md) for runtime-only dependencies, the verified Windows lockfile, and offline transfer instructions.
+
+### 5. Start AURA
+
+```powershell
 .\.venv\Scripts\python.exe -m uvicorn service.api:app --host 127.0.0.1 --port 8000
 ```
 
-Open [the local dashboard](http://127.0.0.1:8000/). If port 8000 is occupied, serve the production app on port 5173 instead. These are the two configured local browser ports. The CLI runs independently of the HTTP server. See [Installation](docs/INSTALLATION.md) for runtime-only dependencies, local PDF support, offline transfer and development mode.
+Open **[http://127.0.0.1:8000/](http://127.0.0.1:8000/)** in your browser. Keep the terminal open while using AURA. Press **Ctrl+C** to stop the server.
 
-## Workspaces
+If port 8000 is occupied, use `--port 5173` and open `http://127.0.0.1:5173/`. These are the two configured local browser ports.
 
-| Workspace | Question it answers |
-|---|---|
-| Overview | Which models are actually installed and resident? How much host RAM and device memory are in use? |
-| AI Playground | Can this model carry context across turns? Stream, stop, regenerate, switch model or reopen a saved conversation. |
-| Benchmark Lab | What are the first-content delay, generation rate, latency distribution and resource peaks for this workload? |
-| Model Arena | How do selected models perform on the same answer-key tasks and schema exercises? |
-| Temperature Lab | Which responses vary across repetitions and which remain identical? |
-| Reliability Center | Was the raw answer schema-valid? Did extracting JSON or a corrective request help? |
-| Quantization Studio | Are there equivalent local checkpoint variants with different quantization formats to compare? |
-| Document Intelligence | Which passages in a local TXT or searchable PDF support the answer? |
-| Reports | What prompts, outputs, hardware, settings and measurements produced this result? Export CSV, JSON or Markdown. |
-| Settings | Which context, output, history, GPU and visual-effects limits should the playground use? |
+For later launches, start Ollama and run the server command again from the project root. Reinstall dependencies or rebuild the interface when the relevant files change.
 
-## Architectural walkthrough
+## Try your first workflow
 
-Scroll through the Atrium, Vault, Gallery, Observatory and Studio. The overview combines generated architectural images with a WebGL shader that simulates depth, pointer parallax and continuous scroll travel. A guided tour follows the same native scroll path. Keyboard navigation, reduced motion, a pause control and a WebGL fallback are available.
+1. Open **AI Playground**, select a model, and send a message. Ask a follow-up question to try conversation history.
+2. Open **Model Arena**, select at least two installed conversational models, and run the same tasks against both.
+3. Open **Temperature Lab** to compare repeated answers at different settings. Temperature controls sampling randomness; a higher value does not guarantee a better answer.
+4. Open **Reports** to inspect raw answers and measurements, then export a result.
+5. For document questions, open **Document Intelligence**, upload a TXT or searchable PDF, index it, and inspect the cited passages in the answer.
 
-The Gallery reads installed model metadata. Playground, Benchmark and Compare carry the selected model into a workspace. The Observatory reads completed local benchmark results. The Studio opens a fresh conversation. Live telemetry and the model inventory follow the walkthrough.
+Quantization comparisons need matched variants of the same checkpoint. Otherwise, the workspace explains why a comparison is pending.
 
-All ten workspaces share one architectural theme: charcoal surfaces, ivory typography, brass actions and sage status indicators. The shared theme also covers charts, forms, reports, mobile layouts and the animated inference sculpture. Visual quality controls change motion and detail while keeping the same palette.
+## Four-model study results
 
-![AURA architectural entrance](docs/screenshots/overview-desktop.png)
+The repository includes a completed [study measured on 3 December 2026](reports/studies/2026-12-03/REPORT.md):
 
-The environment imagery was generated with AI. The application code implements the interactive projection, navigation, inference and research workflows. Historical UI studies remain in the documentation archive.
+- **4 models:** `llama3.2:1b`, `llama3.2:3b`, `qwen3:4b`, and `mistral:latest`
+- **5 temperatures:** 0.0, 0.3, 0.5, 0.7, and 1.0
+- **7 tasks × 2 repetitions** per model and temperature, for **280 trials**
+- Tasks covering instruction following, reasoning, Python code reading, and structured JSON extraction
 
-[Portfolio and demo guide](docs/PORTFOLIO.md) · [Current verification](docs/PROJECT_REVIEW.md)
+| Model | Strict short-answer score | Valid JSON structure | Mean response latency* |
+|---|---:|---:|---:|
+| **Qwen3 4B** | **49/60** | 10/10 | 14.23 s |
+| Llama 3.2 3B | 17/60 | 10/10 | 0.44 s |
+| Llama 3.2 1B | 12/60 | 10/10 | **0.33 s** |
+| Mistral (`latest`) | 0/60 | 10/10 | 7.57 s |
 
-## CLI
+**Qwen achieved the highest strict-answer score on this task set; Llama 1B responded fastest.** Strict scoring requires the complete trimmed answer to match the answer key. JSON validity checks structure and types, so it does not establish that field values are correct. The full report also includes reviewed answer-extraction scores and results at each temperature.
+
+*Latency is averaged over delivered answers. Qwen delivered 69 of 70 answers: one temperature-1.0 request reached the 1,024-token output limit without visible text. Including that failed attempt raises its mean latency to 14.62 seconds per trial.*
+
+This is a small pilot on one laptop. Model sizes, quantization formats, templates, and defaults differ. The results compare the installed configurations and do not establish a universal model ranking.
+
+Read the [full report and scoring method](reports/studies/2026-12-03/REPORT.md), inspect the [trial CSV](reports/studies/2026-12-03/trials.csv), or use the [machine-readable summary](reports/studies/2026-12-03/summary.json).
+
+To regenerate the summary from saved trials without running inference:
 
 ```powershell
+.\.venv\Scripts\python.exe -m experiments.study_report
+```
+
+To run the study yourself, install all four listed model tags and follow the report's reproduction instructions. The runner reuses completed blocks; archive the existing output folder before starting an independent run.
+
+## Understanding the measurements
+
+- **Time to first text (TTFT):** time from issuing a request until the first nonempty visible text arrives.
+- **Response latency:** time spent completing a request.
+- **Generation speed:** output tokens per second, calculated from Ollama's final evaluation metadata. Each model uses its own tokenizer.
+- **Resource usage:** sampled system utilization, Python and Ollama memory usage, and device-wide GPU memory when available.
+
+Missing measurements appear as unavailable. Experiments run sequentially, retain failures and raw outputs, and rotate model order across repetitions. See [Benchmark methodology](docs/BENCHMARK_METHODOLOGY.md) for details.
+
+## How the project is built
+
+```mermaid
+flowchart LR
+    UI[React web dashboard] --> API[FastAPI service]
+    API --> Core[Shared Python services]
+    CLI[Typer command-line interface] --> Core
+    Core --> Ollama[Local Ollama models]
+    Core --> DB[(SQLite storage)]
+    Core --> Reports[Experiment reports]
+```
+
+| Area | Technologies |
+|---|---|
+| Interface | React, TypeScript, Vite, Tailwind CSS, Three.js, GSAP, Motion, Recharts |
+| Backend and CLI | Python, FastAPI, Typer, Rich, Pydantic |
+| Model runtime | Ollama over a local HTTP connection |
+| Storage | SQLite for conversations, settings, document passages, and embeddings |
+| Monitoring | psutil and optional NVIDIA driver readings |
+
+The dashboard and CLI share inference, history, and experiment services. A shared inference lock prevents application workloads in the same workspace from competing for models.
+
+## Local data and offline use
+
+The server binds to your own computer at `127.0.0.1`. Inference runs through local Ollama. The built interface includes its fonts, scripts, icons, and charts.
+
+| Location | Contents |
+|---|---|
+| `data/agent.sqlite3` | Conversations, settings, and indexed document data |
+| `reports/runs/` | Experiment outputs |
+| `reports/studies/2026-12-03/` | Included four-model research study |
+
+Set `OFFLINE_AGENT_DATA` to an absolute directory before launch to move local storage. Use the same value for instances sharing a workspace. Stop the server and CLI before backing up the database. Exported reports include submitted prompts and generated answers.
+
+Initial installation and model downloads require connectivity unless you provision them offline. After setup, normal use needs the local Python environment, built frontend, Ollama, and model files. Node.js and npm are needed for rebuilding or developing the interface.
+
+## Command-line use
+
+From the project root:
+
+```powershell
+.\.venv\Scripts\python.exe main.py --help
 .\.venv\Scripts\python.exe main.py models
 .\.venv\Scripts\python.exe main.py chat
 .\.venv\Scripts\python.exe main.py benchmark --models llama3.2:1b --count 5
 .\.venv\Scripts\python.exe main.py compare --models llama3.2:1b,llama3.2:3b
 .\.venv\Scripts\python.exe main.py structured --schema WeatherInfo
-.\.venv\Scripts\python.exe main.py temperature --count 2
-.\.venv\Scripts\python.exe main.py quantization
 .\.venv\Scripts\python.exe main.py report
 ```
 
-Use exact tags printed by the local inventory for your machine. The application never downloads models. Built-in chat commands include `/list`, `/load`, `/switch`, `/save`, `/regenerate` and `/clear`. See [Chat and CLI](docs/CHAT.md).
+The CLI works independently of the web server. Use exact model tags from `main.py models`. Chat commands include `/list`, `/load`, `/switch`, `/save`, `/regenerate`, and `/clear`. See [Chat and CLI](docs/CHAT.md).
 
-## Measurements
+## Development and tests
 
-The [four-model temperature study](reports/studies/2026-12-03/REPORT.md) contains 280 measured trials across five temperatures, with complete prompts, outputs and scoring notes. Qwen3 4B achieved the highest strict-answer score on the seven-task pilot, while Llama 1B had the lowest mean latency. These results describe the installed configurations on the development laptop; they are not general model rankings. [Download trial data](reports/studies/2026-12-03/trials.csv).
+For frontend development, start the backend on port 8000, then run:
 
-TTFT starts just before issuing the local streaming request and ends at the first nonempty visible content chunk. Generation throughput uses Ollama's terminal token count and evaluation duration. Interval samples distinguish system utilization, Python process RSS, aggregate Ollama RSS and device-wide GPU memory. Unavailable values stay null. The experiment runner serializes workloads, records failures and rotates model order across repetitions.
+```powershell
+npm.cmd --prefix frontend run dev
+```
 
-The included warm five-prompt pilot for `llama3.2:1b` completed five trials with mean TTFT of approximately 29 ms and mean generation speed of 77 tokens/s. A separate single cold-residency trial took about 1.66 s to first content. These are observations on the development laptop. The measured workloads, model digests, settings and individual outputs are available in the [warm report](reports/runs/6bbcb96d17eb4b678aacecb454d51227/report.json) and [cold report](reports/runs/c5d7d8245cb9404a95076789227548bf/report.json).
+Vite serves the interface on port 5173 and proxies API requests to the backend.
 
-## Architecture and hardware
-
-A React/TypeScript/Vite interface calls FastAPI. Typer and Rich expose the same Python services in the terminal. SQLite persists completed conversation turns, preferences and document passages with their embeddings. Pydantic validates input and structured answers. psutil and optional NVIDIA driver readings supply host metrics. The frontend bundles Tailwind, Motion, GSAP, Three.js, Recharts, Lucide and local fonts.
-
-The verification host has a 4 GB RTX 2050 and 16 GB installed system memory. Start with a small chat model and a 2,048-token context on comparable hardware. Memory requirements vary with model, prompt length and GPU offload. Automatic placement, CPU-only execution and explicit GPU layer counts are available. One shared inference lease prevents competing application workloads using the same workspace.
-
-## Verification and limitations
+Run deterministic backend tests, frontend unit tests, and the production build:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m pytest -m live -q
-Push-Location frontend
-npm test
-npm run build
-Pop-Location
+npm.cmd --prefix frontend test
+npm.cmd --prefix frontend run build
 ```
 
-Mocked tests cover deterministic behavior. Opt-in live tests require local models, including the document embedding model for the full suite. The small workloads demonstrate instrumentation and application behavior. Larger datasets, thermal controls and independent repetitions would strengthen model comparisons. Chat displays received-token counters when the server supplies per-token records and uses terminal metadata for final throughput. Indexed PDFs need extractable text, and document search scans the local vectors linearly. Quantization results remain pending until the installed inventory contains matched variants.
+Live model tests are excluded by default. To run integration tests that generate local responses and embeddings:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -m live -q
+```
+
+Live tests require Ollama and suitable installed chat and embedding models. Let other inference jobs finish first. Browser checks are available in `frontend/test/dashboard.mjs` and `frontend/test/aura.mjs`. See the [project review](docs/PROJECT_REVIEW.md) for recorded verification and limitations.
+
+## Current limitations
+
+- The included study uses seven tasks on one machine. Broader quality claims need larger datasets and independent runs.
+- PDF extraction requires searchable text. Scanned PDFs need OCR, which is future work.
+- Document retrieval scans local vectors linearly, which limits scaling to large collections.
+- Quantization experiments require compatible installed variants.
+- Hardware measurements depend on operating-system and driver support. Memory use and speed vary with the model and context.
 
 ## Documentation
 
-- [Architecture and data flow](docs/ARCHITECTURE.md) · [User guide](docs/USER_GUIDE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
-- [Benchmark methodology](docs/BENCHMARK_METHODOLOGY.md) · [Model comparison](docs/MODEL_COMPARISON.md) · [Quantization study](docs/QUANTIZATION_STUDY.md) · [Reliability](docs/RELIABILITY.md)
-- [Baseline audit](docs/BASELINE_AUDIT.md) · [Measured results](docs/EXPERIMENT_RESULTS.md) · [Final project review](docs/PROJECT_REVIEW.md)
-
-Future work includes more diverse answer-key datasets, hardware-controlled replication, local OCR and nearest-neighbor indexing for larger document collections.
+- [Installation and offline setup](docs/INSTALLATION.md)
+- [User guide](docs/USER_GUIDE.md) and [troubleshooting](docs/TROUBLESHOOTING.md)
+- [Architecture and data flow](docs/ARCHITECTURE.md)
+- [Benchmark methodology](docs/BENCHMARK_METHODOLOGY.md) and [model comparison](docs/MODEL_COMPARISON.md)
+- [Reliability testing](docs/RELIABILITY.md) and [quantization study](docs/QUANTIZATION_STUDY.md)
+- [Portfolio and demo guide](docs/PORTFOLIO.md) and [project review](docs/PROJECT_REVIEW.md)
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Third-party packages and model weights retain their own licenses.
+This project is licensed under the [MIT License](LICENSE). Third-party packages and model weights retain their own licenses.
